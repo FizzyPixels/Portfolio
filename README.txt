@@ -1,0 +1,8 @@
+ITAMAR SARUSI PORTFOLIO
+Open index.html in Chrome or Edge after extracting the ZIP. No installation needed.
+Edit projects.js in Notepad or VS Code. PROFILE holds contact details, portrait, resumes and game links. PROJECTS holds all project entries. Keep commas and quotes intact.
+Put media in assets/images or assets/videos. Example project:
+{ id:'my-project', title:'My Project', categories:['animation','game-development'], thumbnail:'assets/images/my-project.jpg', description:'My contribution', software:'Maya', role:'Animator', credits:'Rig by ...', itch:'https://yourname.itch.io/game', media:[{type:'video',src:'assets/videos/my-project.mp4'},{type:'image',src:'assets/images/my-project.jpg'}] },
+Use type:'embed' with a YouTube embed URL (https://www.youtube.com/embed/VIDEO_ID) for online videos. Empty fields are hidden. Unique IDs required. Categories: animation, technical-art, 3d-art, game-development. Array order controls display order.
+Replace draft resume with final PDF and set the animator resume file path. Set email, LinkedIn, portrait and official game icons and exact store URLs. Current game links are Google Play search links, not verified individual listings. Remove unfinished projects before publishing. Only publish media you have permission to share.
+Hosting: create a public GitHub repository named YOURUSERNAME.github.io, upload the contents of this folder (not the enclosing folder), then Settings > Pages > Deploy from a branch > main > /(root) > Save. Visit https://YOURUSERNAME.github.io. Large videos should be embedded rather than uploaded. Nothing has been published.

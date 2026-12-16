@@ -2,7 +2,7 @@ const CATS=[['animation','Animation','#ffda38'],['technical-art','Technical Art'
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id), cat=CATS.find(c=>location.pathname.endsWith(c[0]+'.html'));
 const external=(url,content,cls='')=>`<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${content}</a>`;
-const email=PROFILE.email?`<a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a>`:'[your email]';
+const email=PROFILE.email?`<a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a>`:'[it4040@gmail.com]';
 const linkedin='<svg viewBox="0 0 42 42" aria-hidden="true"><rect x="4" y="4" width="36" height="36" fill="#191919"/><rect x="1" y="1" width="36" height="36" fill="#2448db" stroke="#191919"/><text x="19" y="29" font-size="29" font-weight="900" text-anchor="middle" fill="white">in</text></svg>';
 const cv='<svg viewBox="0 0 40 44" aria-hidden="true"><path d="M7 5H25L36 16V43H7Z" fill="#191919"/><path d="M3 1H24L33 11V39H3Z" fill="#ffda38" stroke="#191919" stroke-width="1.5"/><path d="M24 1V11H33" fill="#f5f0e4" stroke="#191919"/><text x="18" y="26" font-size="15" font-weight="900" text-anchor="middle">CV</text><path d="M10 31H26M10 34H22" stroke="#191919"/></svg>';
 const nav=CATS.map(c=>`<a href="${c[0]}.html" class="${cat===c?'active':''}">${c[0]==='game-development'?'Game Dev':c[1]}</a>`).join('');

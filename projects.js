@@ -2,7 +2,7 @@
 const PROFILE = {
  name: 'Itamar Sarusi', email: '', linkedin: '', portrait: '',
  about: ["Hi, I'm Itamar. I'm a Technical Artist with 4.5 years of professional experience in mobile game development.", "I worked at Beach Bum on four live-service games, focusing on Unity implementation, animation, asset optimization and production tools.", "I'm currently studying 3D art at Israel Animation College, developing my skills in character animation, modeling, texturing and rigging."],
- resumes: [{title:'Technical Artist',file:'assets/resumes/technical-artist.pdf'},{title:'3D Animator',file:''}],
+ resumes: [{title:'Technical Artist',file:'assets/resumes/technical-artist.pdf'},{title:'3D Animator',file:'assets/resumes/3d-animator.pdf'}],
  company: 'https://www.bbumgames.com/',
  games: [{title:'Gin Rummy Stars',icon:'',url:'https://play.google.com/store/search?q=Gin%20Rummy%20Stars&c=apps'},{title:'Rummy Rush',icon:'',url:'https://play.google.com/store/search?q=Rummy%20Rush&c=apps'},{title:'Domino Go',icon:'',url:'https://play.google.com/store/search?q=Domino%20Go&c=apps'},{title:'OPA!',icon:'',url:'https://play.google.com/store/apps/details?id=com.bbumgames.opa'}]
 };

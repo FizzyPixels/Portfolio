@@ -8,7 +8,7 @@ const PROFILE = {
 };
 const PROJECTS = [
  {id:'musical-performance',title:'Musical Performance',categories:['animation'],description:'Musical performance, facial expression and lip synchronization.',software:'Autodesk Maya',role:'Animator',media:[]},
- {id:'3d-reel',title:'3D Art Showreel',categories:['3d-art'],description:'Selected modeling, materials and animation work.',media:[]},
- {id:'gameshowreel',title:'Game Development Showreel',categories:['game-development'],description:'Selected game development work',thumbnailTime:12 ,media:[{type:'video',src:'assets/videos/GameShowreel.mp4'}]},
+ {id:'3d-reel',title:'3D Art Showreel',categories:['3d-art'],description:'Selected modeling, materials and animation work.',thumbnailTime:12, media:[{type:'video',src:'assets/images/3D_Showreel.mp4'}]},
+ {id:'gameshowreel',title:'Game Development Showreel',categories:['game-development'],description:'Selected game development work',thumbnailTime:12 ,media:[{type:'video',src:'assets/videos/Gameshowreel.mp4'}]},
  {id:'isaac',title:'Isaac: Unibirth',categories:['game-development'],role:'Solo developer',description:'A simplified 8-bit-like The Binding of Isaac game in Unity',itch:'https://fizzypixels.itch.io/isaac-unibirth',media:[{type:'image',src:'assets/images/Isaac.png'}]},
 ];

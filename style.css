@@ -2,3 +2,41 @@
 
 /* V2: compact homepage and continuous thumbnail carousel */
 .home header{grid-template-columns:1fr 1fr}.home nav{display:none}.home .social{grid-column:2}.home .hero{padding:clamp(24px,4vh,42px) 12px}.home .hero h1{font-size:clamp(27px,6.5vw,86px)}.home .gallery{max-width:min(820px,calc((100svh - 310px)*1.45));min-width:0;padding:16px 24px 22px;gap:16px}.home .label{font-size:clamp(13px,2vw,20px);padding:8px 4px}.home .about{padding-top:48px}.home .sectionbar{padding:7px;font-size:26px}.thumbs{justify-content:flex-start;overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y;user-select:none;cursor:grab;padding:5px 4px 9px;scroll-snap-type:x proximity}.thumbs::-webkit-scrollbar{display:none}.thumbs.centered{justify-content:center}.thumbs.dragging{cursor:grabbing;scroll-snap-type:none}.thumbs.dragging .thumb{cursor:grabbing}.thumb{flex:0 0 calc((100% - 36px)/4);min-width:0;scroll-snap-align:start}.thumb img{pointer-events:none}.thumbs:not(.centered){scroll-padding-inline:4px}@media(max-width:700px){.home .gallery{max-width:480px;padding:12px 12px 18px;gap:12px}.home .hero{padding:36px 8px}.home .hero h1{font-size:clamp(24px,8.5vw,50px)}.home .about{padding-top:40px}.thumb{flex-basis:calc((100% - 16px)/3)}}@media(max-height:500px) and (min-width:701px){.home .gallery{max-width:520px}}
+
+
+/* Dynamic category counts: keep category tiles and footer links balanced. */
+.gallery.category-count-3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.footnav.category-count-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.gallery.category-count-3 > .tile:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  width: calc(50% - 12px);
+  justify-self: center;
+}
+.gallery.category-count-1 {
+  grid-template-columns: minmax(0, 390px);
+  justify-content: center;
+}
+.footnav.category-count-1 {
+  grid-template-columns: minmax(0, 250px);
+  justify-content: center;
+}
+@media (max-width: 700px) {
+  .gallery.category-count-3,
+  .footnav.category-count-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gallery.category-count-3 > .tile:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 6px);
+    justify-self: center;
+  }
+  .footnav.category-count-3 > a:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 7px);
+    justify-self: center;
+  }
+}

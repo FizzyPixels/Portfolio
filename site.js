@@ -29,7 +29,7 @@ projects.forEach(project=>{
     return {type,src:item};
   });
 });
-let selected=Math.max(0,projects.findIndex(p=>p.id===new URLSearchParams(location.search).get('project'))),offset=0,media=0;const visible=()=>innerWidth<=700?3:4;offset=Math.max(0,selected-visible()+1);$('main').innerHTML=`<section class="hero category">${shapes}<h1>${cat[1].toUpperCase()}</h1></section><section class="viewer"><h2 class="projecttitle" id="pt"></h2><div class="viewport" id="vp"></div><div class="strip"><button class="striparrow" id="prevp" aria-label="Previous projects">‹</button><div class="thumbs" id="thumbs"></div><button class="striparrow" id="nextp" aria-label="Next projects">›</button></div><div class="info" id="info"></div></section>${band()}`;
+let selected=Math.max(0,projects.findIndex(p=>p.id===new URLSearchParams(location.search).get('project'))),offset=0,media=0;const visible=()=>innerWidth<=700?(projects.length>3?2:3):4;offset=Math.max(0,selected-visible()+1);$('main').innerHTML=`<section class="hero category">${shapes}<h1>${cat[1].toUpperCase()}</h1></section><section class="viewer"><h2 class="projecttitle" id="pt"></h2><div class="viewport" id="vp"></div><div class="strip"><button class="striparrow" id="prevp" aria-label="Previous projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2 7 12 17 22"/></svg></button><div class="thumbs" id="thumbs"></div><button class="striparrow" id="nextp" aria-label="Next projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2 17 12 7 22"/></svg></button></div><div class="info" id="info"></div></section>${band()}`;
 const videoThumbCache=new Map();
 function generateVideoThumbnail(src,timestamp=3){
   const key=`${src}|${timestamp}`;
@@ -128,6 +128,12 @@ function strip(){
     button.classList.toggle('active',active);
     button.setAttribute('aria-pressed',active);
   }
+  // Center controls on the artwork, independent of wrapped project titles.
+  const preview=thumbs.querySelector('.thumbimg');
+  if(preview){
+    const center=preview.getBoundingClientRect().top-thumbs.getBoundingClientRect().top+preview.getBoundingClientRect().height/2;
+    thumbs.parentElement.style.setProperty('--preview-center',center+'px');
+  }
   updateArrows();
 }
 function step(){let b=thumbs.firstElementChild;return b?b.getBoundingClientRect().width+parseFloat(getComputedStyle(thumbs).gap):0;}
@@ -139,5 +145,13 @@ function endDrag(){if(!drag)return;suppress=drag.moved;drag=null;thumbs.classLis
 window.addEventListener('pointerup',endDrag);window.addEventListener('pointercancel',endDrag);
 thumbs.addEventListener('dragstart',e=>e.preventDefault());
 function render(){if(!projects.length){$('pt').textContent='Projects coming soon';return}let p=projects[selected];$('pt').textContent=p.title;renderMedia();strip();let details=[['Software / Engine',p.software],['Role',p.role],['Project type',p.projectType],['Credits',p.credits],['Development time',p.duration]].filter(x=>x[1]);$('info').innerHTML=(p.description?`<h2>Description</h2><p>${esc(p.description)}</p>`:'')+(details.length?`<div class="details">${details.map(d=>`<div><small>${d[0]}</small><b>${esc(d[1])}</b></div>`).join('')}</div>`:'')+(p.itch?external(p.itch,'View on itch.io ↗','itch'):'');}
-function shift(d){thumbs.scrollBy({left:d*step(),behavior:reduced()?'instant':'smooth'});}function shiftMedia(d){let n=projects[selected]?.media?.length||0;if(n>1){media=(media+d+n)%n;renderMedia()}}$('prevp').onclick=()=>shift(-1);$('nextp').onclick=()=>shift(1);$('thumbs').onclick=e=>{if(suppress)return;let b=e.target.closest('[data-project]');if(b){selected=+b.dataset.project;media=0;let u=new URL(location.href);u.searchParams.set('project',projects[selected].id);history.replaceState(null,'',u);render()}};$('vp').onclick=e=>{let b=e.target.closest('[data-media]');if(b)shiftMedia(+b.dataset.media)};function swipe(el,fn){let x,y;el.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});el.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))fn(dx<0?1:-1)},{passive:true})}swipe($('vp'),shiftMedia);window.addEventListener('resize',strip);render();thumbs.scrollLeft=offset*step();updateArrows();}
+// Divide the available travel evenly, including the partial preview at each end.
+function shift(direction){
+  const stops=projects.length-visible();
+  const travel=thumbs.scrollWidth-thumbs.clientWidth;
+  if(stops<=0||travel<=0)return;
+  const distance=travel/stops;
+  const target=Math.round(thumbs.scrollLeft/distance)+direction;
+  thumbs.scrollTo({left:target*distance,behavior:reduced()?'instant':'smooth'});
+}function shiftMedia(d){let n=projects[selected]?.media?.length||0;if(n>1){media=(media+d+n)%n;renderMedia()}}$('prevp').onclick=()=>shift(-1);$('nextp').onclick=()=>shift(1);$('thumbs').onclick=e=>{if(suppress)return;let b=e.target.closest('[data-project]');if(b){selected=+b.dataset.project;media=0;let u=new URL(location.href);u.searchParams.set('project',projects[selected].id);history.replaceState(null,'',u);render()}};$('vp').onclick=e=>{let b=e.target.closest('[data-media]');if(b)shiftMedia(+b.dataset.media)};function swipe(el,fn){let x,y;el.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});el.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))fn(dx<0?1:-1)},{passive:true})}swipe($('vp'),shiftMedia);window.addEventListener('resize',strip);render();thumbs.scrollLeft=offset*step();updateArrows();}
 $('close').onclick=()=>$('fullscreen').close();

@@ -40,3 +40,35 @@
     justify-self: center;
   }
 }
+
+/* Leave half the next preview visible when the strip overflows. */
+.strip {
+  --arrow-size: 52px;
+  grid-template-columns: var(--arrow-size) minmax(0,1fr) var(--arrow-size);
+}
+.striparrow {
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+  margin-top: calc(var(--preview-center, 26px) - var(--arrow-size) / 2);
+  display: grid;
+  place-items: center;
+  font-size: 0;
+  padding: 0;
+}
+.striparrow svg {
+  width: 52%;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.thumbs:not(.centered) { scroll-snap-type: none; }
+.thumb { display: flex; flex-direction: column; align-items: center; }
+.thumbimg { width: 100%; min-height: 0; grid-template-rows: 100%; }
+.thumbs:not(.centered) .thumb { flex-basis: calc((100% - 48px + 4px) / 4.5); }
+
+@media (max-width: 700px) {
+  .strip { --arrow-size: 38px; }
+  .thumbs:not(.centered) .thumb { flex-basis: calc((100% - 16px + 4px) / 2.5); }
+}
